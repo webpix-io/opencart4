@@ -1,0 +1,124 @@
+{{ header }}{{ column_left }}
+<div id="content">
+  <div class="page-header">
+    <div class="container-fluid">
+      <div class="float-end">
+        <button type="submit" form="form-webpix-optimizer" data-bs-toggle="tooltip" title="{{ button_save }}" class="btn btn-primary"><i class="fas fa-save"></i></button>
+        <a href="{{ back }}" data-bs-toggle="tooltip" title="{{ button_back }}" class="btn btn-light"><i class="fas fa-reply"></i></a>
+      </div>
+      <h1>{{ heading_title }}</h1>
+      <ol class="breadcrumb">
+        {% for breadcrumb in breadcrumbs %}
+          <li class="breadcrumb-item"><a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a></li>
+        {% endfor %}
+      </ol>
+    </div>
+  </div>
+
+  <div class="container-fluid">
+    <style>
+      .webpix-admin-hero { margin: 0 0 20px; padding: 26px; background: #fff; border: 1px solid #dbe7f3; border-radius: 12px; box-shadow: 0 14px 36px rgba(31,25,96,.08); }
+      .webpix-admin-hero svg { width: 200px; height: 48px; display: block; margin-bottom: 18px; }
+      .webpix-admin-hero h2 { margin: 0 0 10px; color: #1f1960; font-size: 30px; line-height: 1.2; font-weight: 800; }
+      .webpix-admin-hero p { max-width: 860px; color: #344054; font-size: 15px; line-height: 1.65; }
+      .webpix-admin-hero a { color: #0969da; font-weight: 700; text-decoration: none; }
+      .webpix-panel { margin: 0 0 18px; padding: 20px 22px; background: #fff; border: 1px solid #dbe7f3; border-radius: 12px; }
+      .webpix-panel h3 { margin: 0 0 8px; color: #1f1960; font-size: 20px; font-weight: 800; }
+      .webpix-panel__intro { margin: 0 0 14px; color: #667085; }
+      .webpix-switch { display: inline-flex; align-items: center; gap: 10px; min-height: 34px; cursor: pointer; }
+      .webpix-switch input { position: absolute; opacity: 0; pointer-events: none; }
+      .webpix-switch__track { position: relative; width: 54px; height: 30px; display: inline-flex; align-items: center; border-radius: 999px; background: #d0d5dd; transition: background .18s ease; box-shadow: inset 0 0 0 1px rgba(0,0,0,.06); }
+      .webpix-switch__thumb { position: absolute; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: #fff; box-shadow: 0 2px 8px rgba(16,24,40,.22); transition: transform .18s ease; }
+      .webpix-switch input:checked + .webpix-switch__track { background: #62bae9; }
+      .webpix-switch input:checked + .webpix-switch__track .webpix-switch__thumb { transform: translateX(24px); }
+      .webpix-field.is-hidden, .webpix-panel.is-hidden { display: none; }
+    </style>
+
+    <div class="webpix-admin-hero">
+      <svg viewBox="0 0 200 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="WebPix"><path fill="#fff" fill-opacity=".01" d="M0 0h48v48H0z"/><path d="M20 4H4v16h16zm0 24H4v16h16zM44 4H28v16h16z" fill="#62bae9" stroke="#1f1960" stroke-width="4" stroke-linejoin="round"/><path d="M30.002 28v16M42 28v16" stroke="#1f1960" stroke-width="4" stroke-linecap="round"/><text x="56" y="38" font-family="Plus Jakarta Sans, Arial, sans-serif" font-weight="600" font-size="40" fill="#1b145d" letter-spacing="-1">WebPix</text></svg>
+      <h2>WebPix Optimizer for OpenCart</h2>
+      <p>Connect your OpenCart storefront to WebPix CDN and automatically route product images, category images, banners, SVG files, CSS, JavaScript and Google Fonts through optimized delivery controls.</p>
+      <a href="https://webpix.io/integrations/opencart" target="_blank" rel="noopener">Open OpenCart integration guide</a>
+    </div>
+
+    <form id="form-webpix-optimizer" action="{{ save }}" method="post" data-oc-toggle="ajax">
+      <section class="webpix-panel">
+        <h3>General</h3>
+        <div class="row mb-3"><label class="col-sm-2 col-form-label">{{ entry_status }}</label><div class="col-sm-10">{{ _self.switch('module_webpix_optimizer_status', module_webpix_optimizer_status) }}</div></div>
+        <div class="row mb-3 webpix-field" data-webpix-depends="module_webpix_optimizer_status"><label class="col-sm-2 col-form-label">{{ entry_custom_cdn }}</label><div class="col-sm-10">{{ _self.switch('module_webpix_optimizer_custom_cdn', module_webpix_optimizer_custom_cdn) }}</div></div>
+        <div class="row mb-3 webpix-field" data-webpix-depends="module_webpix_optimizer_custom_cdn"><label class="col-sm-2 col-form-label">{{ entry_custom_hostname }}</label><div class="col-sm-10"><input type="text" name="module_webpix_optimizer_custom_hostname" value="{{ module_webpix_optimizer_custom_hostname }}" placeholder="media.example.com" class="form-control"/><div class="form-text">{{ help_custom_hostname }}</div></div></div>
+      </section>
+
+      <section class="webpix-panel" data-webpix-panel="module_webpix_optimizer_status">
+        <h3>Access credentials</h3>
+        <p class="webpix-panel__intro">{{ help_access }}</p>
+        <div class="row mb-3"><label class="col-sm-2 col-form-label">{{ entry_cloud_name }}</label><div class="col-sm-10"><input type="text" name="module_webpix_optimizer_cloud_name" value="{{ module_webpix_optimizer_cloud_name }}" placeholder="your-cloud-name" class="form-control"/></div></div>
+        <div class="row mb-3"><label class="col-sm-2 col-form-label">{{ entry_secret_key }}</label><div class="col-sm-10"><input type="password" name="module_webpix_optimizer_secret_key" value="{{ module_webpix_optimizer_secret_key }}" class="form-control"/></div></div>
+        <div class="row mb-3"><label class="col-sm-2 col-form-label">{{ entry_secret_pin }}</label><div class="col-sm-10"><input type="password" name="module_webpix_optimizer_secret_pin" value="{{ module_webpix_optimizer_secret_pin }}" class="form-control"/></div></div>
+        <div class="row mb-3"><label class="col-sm-2 col-form-label">{{ entry_encrypt_key }}</label><div class="col-sm-10"><input type="password" name="module_webpix_optimizer_encrypt_key" value="{{ module_webpix_optimizer_encrypt_key }}" class="form-control"/></div></div>
+      </section>
+
+      <section class="webpix-panel" data-webpix-panel="module_webpix_optimizer_status">
+        <h3>Images and SVG</h3>
+        <p class="webpix-panel__intro">{{ help_images }}</p>
+        <div class="row mb-3"><label class="col-sm-2 col-form-label">{{ entry_optimize_images }}</label><div class="col-sm-10">{{ _self.switch('module_webpix_optimizer_optimize_images', module_webpix_optimizer_optimize_images) }}</div></div>
+        <div class="row mb-3 webpix-field" data-webpix-depends="module_webpix_optimizer_optimize_images"><label class="col-sm-2 col-form-label">{{ entry_secure_images }}</label><div class="col-sm-10">{{ _self.switch('module_webpix_optimizer_secure_images', module_webpix_optimizer_secure_images) }}</div></div>
+        <div class="row mb-3 webpix-field" data-webpix-depends="module_webpix_optimizer_optimize_images"><label class="col-sm-2 col-form-label">{{ entry_quality }}</label><div class="col-sm-10"><input type="number" min="1" max="100" name="module_webpix_optimizer_quality" value="{{ module_webpix_optimizer_quality }}" class="form-control"/></div></div>
+        <div class="row mb-3 webpix-field" data-webpix-depends="module_webpix_optimizer_optimize_images"><label class="col-sm-2 col-form-label">{{ entry_format }}</label><div class="col-sm-10"><select name="module_webpix_optimizer_format" class="form-select"><option value="webp" {% if module_webpix_optimizer_format == 'webp' %}selected{% endif %}>WebP</option><option value="avif" {% if module_webpix_optimizer_format == 'avif' %}selected{% endif %}>AVIF</option><option value="jpeg" {% if module_webpix_optimizer_format == 'jpeg' %}selected{% endif %}>JPEG</option></select></div></div>
+        <div class="row mb-3 webpix-field" data-webpix-depends="module_webpix_optimizer_optimize_images"><label class="col-sm-2 col-form-label">{{ entry_resize_mode }}</label><div class="col-sm-10"><select name="module_webpix_optimizer_resize_mode" class="form-select"><option value="default" {% if module_webpix_optimizer_resize_mode == 'default' %}selected{% endif %}>Default</option><option value="fit" {% if module_webpix_optimizer_resize_mode == 'fit' %}selected{% endif %}>Fit</option><option value="fill" {% if module_webpix_optimizer_resize_mode == 'fill' %}selected{% endif %}>Fill</option><option value="auto" {% if module_webpix_optimizer_resize_mode == 'auto' %}selected{% endif %}>Auto</option></select></div></div>
+        <div class="row mb-3 webpix-field" data-webpix-depends="module_webpix_optimizer_optimize_images"><label class="col-sm-2 col-form-label">{{ entry_auto_dimensions }}</label><div class="col-sm-10">{{ _self.switch('module_webpix_optimizer_auto_dimensions', module_webpix_optimizer_auto_dimensions) }}<div class="form-text">{{ help_auto_dimensions }}</div></div></div>
+        <div class="row mb-3 webpix-field" data-webpix-depends="module_webpix_optimizer_optimize_images"><label class="col-sm-2 col-form-label">{{ entry_responsive_srcset }}</label><div class="col-sm-10">{{ _self.switch('module_webpix_optimizer_responsive_srcset', module_webpix_optimizer_responsive_srcset) }}</div></div>
+        <div class="row mb-3 webpix-field" data-webpix-depends="module_webpix_optimizer_optimize_images"><label class="col-sm-2 col-form-label">{{ entry_listing_lcp }}</label><div class="col-sm-10">{{ _self.switch('module_webpix_optimizer_listing_lcp', module_webpix_optimizer_listing_lcp) }}</div></div>
+        <div class="row mb-3"><label class="col-sm-2 col-form-label">{{ entry_optimize_svg }}</label><div class="col-sm-10">{{ _self.switch('module_webpix_optimizer_optimize_svg', module_webpix_optimizer_optimize_svg) }}</div></div>
+      </section>
+
+      <section class="webpix-panel" data-webpix-panel="module_webpix_optimizer_status">
+        <h3>CSS, JavaScript and fonts</h3>
+        <p class="webpix-panel__intro">{{ help_assets }}</p>
+        <div class="row mb-3"><label class="col-sm-2 col-form-label">{{ entry_optimize_css }}</label><div class="col-sm-10">{{ _self.switch('module_webpix_optimizer_optimize_css', module_webpix_optimizer_optimize_css) }}</div></div>
+        <div class="row mb-3 webpix-field" data-webpix-depends="module_webpix_optimizer_optimize_css"><label class="col-sm-2 col-form-label">{{ entry_secure_css }}</label><div class="col-sm-10">{{ _self.switch('module_webpix_optimizer_secure_css', module_webpix_optimizer_secure_css) }}</div></div>
+        <div class="row mb-3"><label class="col-sm-2 col-form-label">{{ entry_optimize_js }}</label><div class="col-sm-10">{{ _self.switch('module_webpix_optimizer_optimize_js', module_webpix_optimizer_optimize_js) }}</div></div>
+        <div class="row mb-3 webpix-field" data-webpix-depends="module_webpix_optimizer_optimize_js"><label class="col-sm-2 col-form-label">{{ entry_secure_js }}</label><div class="col-sm-10">{{ _self.switch('module_webpix_optimizer_secure_js', module_webpix_optimizer_secure_js) }}</div></div>
+        <div class="row mb-3"><label class="col-sm-2 col-form-label">{{ entry_optimize_fonts }}</label><div class="col-sm-10">{{ _self.switch('module_webpix_optimizer_optimize_fonts', module_webpix_optimizer_optimize_fonts) }}<div class="form-text">{{ help_fonts }}</div></div></div>
+        <div class="row mb-3 webpix-field" data-webpix-depends="module_webpix_optimizer_optimize_fonts"><label class="col-sm-2 col-form-label">{{ entry_font_display }}</label><div class="col-sm-10"><select name="module_webpix_optimizer_font_display" class="form-select"><option value="swap" {% if module_webpix_optimizer_font_display == 'swap' %}selected{% endif %}>{{ text_swap }}</option><option value="optional" {% if module_webpix_optimizer_font_display == 'optional' %}selected{% endif %}>{{ text_optional }}</option></select></div></div>
+        <div class="row mb-3 webpix-field" data-webpix-depends="module_webpix_optimizer_optimize_fonts"><label class="col-sm-2 col-form-label">{{ entry_force_font_display }}</label><div class="col-sm-10">{{ _self.switch('module_webpix_optimizer_force_font_display', module_webpix_optimizer_force_font_display) }}</div></div>
+      </section>
+    </form>
+  </div>
+</div>
+<script>
+(function () {
+  function checked(name) {
+    var input = document.querySelector('input[type="checkbox"][name="' + name + '"]');
+    return !!(input && input.checked);
+  }
+  function refresh() {
+    document.querySelectorAll('[data-webpix-depends]').forEach(function (row) {
+      row.classList.toggle('is-hidden', !checked(row.getAttribute('data-webpix-depends')));
+    });
+    document.querySelectorAll('[data-webpix-panel]').forEach(function (panel) {
+      panel.classList.toggle('is-hidden', !checked(panel.getAttribute('data-webpix-panel')));
+    });
+    document.querySelectorAll('.webpix-switch input[type="checkbox"]').forEach(function (input) {
+      var label = input.closest('.webpix-switch').querySelector('[data-webpix-switch-label]');
+      if (label) {
+        label.textContent = input.checked ? 'Enabled' : 'Disabled';
+      }
+    });
+  }
+  document.querySelectorAll('.webpix-switch input[type="checkbox"]').forEach(function (input) {
+    input.addEventListener('change', refresh);
+  });
+  refresh();
+})();
+</script>
+{{ footer }}
+
+{% macro switch(name, value) %}
+  <label class="webpix-switch">
+    <input type="hidden" name="{{ name }}" value="0">
+    <input type="checkbox" name="{{ name }}" value="1" {% if value %}checked{% endif %}>
+    <span class="webpix-switch__track" aria-hidden="true"><span class="webpix-switch__thumb"></span></span>
+    <span data-webpix-switch-label>{{ value ? 'Enabled' : 'Disabled' }}</span>
+  </label>
+{% endmacro %}
